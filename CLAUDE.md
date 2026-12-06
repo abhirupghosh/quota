@@ -13,3 +13,14 @@ Never log or commit tokens. Identity extractors must not print JWTs. Remote SSH 
 Tests: `go test ./...`. No live usage calls in CI.
 
 Install: `./install.sh`. GitHub: `abhirupghosh/quota`.
+
+## Pre-PR Advisory Checks
+
+GitHub Actions CI checks were intentionally removed on this repository to cut CI spend.
+Before opening a pull request, agents **must** run:
+
+```bash
+./scripts/pre-pr-check.sh
+```
+
+These checks are **advisory**: fix obvious regressions before opening the PR, and report the summary (including any skipped or failing checks) in the PR body. A Claude Code `PreToolUse` hook in `.claude/settings.json` also runs this script automatically on `gh pr create`.
